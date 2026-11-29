@@ -103,7 +103,11 @@ your submit profile in `eas.json` is given its path, ID and issuer;
 an app-specific password is also set, the key is used. An iOS submit needs
 `submit.<profile>.ios.ascAppId` in `eas.json` either way, and that is checked
 before the build too. This needs release tool 1.2.0 or later, which the
-action fetches for you.
+action fetches for you. A run that cannot reach the licensing service uses
+the tool in the runner's cache instead (see below); if that is older than
+1.2.0 the key is not used, and the run uses the app-specific password if one
+is set or stops before building if not. The next run that reaches the
+service replaces the cached tool.
 
 ## Your credentials and our service
 
