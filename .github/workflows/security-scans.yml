@@ -1,0 +1,24 @@
+name: Security scans (zizmor, Trivy)
+
+# Shared report-only scans: GitHub Actions workflow security (zizmor) and
+# dependency vulnerabilities and IaC misconfiguration (Trivy). Findings go to
+# the job summary and the zizmor-report / trivy-report artifacts and never
+# fail the job; a tool or download error is reported as "scan did not
+# complete" in the summary instead of failing. See
+# https://github.com/nocrusltd/shared-workflows#workflow-security-scan-zizmor-and-vulnerability--iac-scan-trivy
+
+on:
+  pull_request:
+    # 'edited' too: changing a pull request's base branch is an 'edited' event
+    types: [opened, synchronize, reopened, edited]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  zizmor:
+    uses: nocrusltd/shared-workflows/.github/workflows/zizmor-reusable.yml@e7d32ef7c2478a0c7d6c35eead71df6224a5e047
+  trivy:
+    uses: nocrusltd/shared-workflows/.github/workflows/trivy-reusable.yml@e7d32ef7c2478a0c7d6c35eead71df6224a5e047
