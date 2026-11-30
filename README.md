@@ -84,6 +84,31 @@ For Android, set `submit.<profile>.android.serviceAccountKeyPath` in
 `eas.json`; the key from `GOOGLE_SERVICE_ACCOUNT_JSON` is written there for
 the submit step and removed afterwards.
 
+For iOS, an App Store Connect API key can be used instead of an Apple ID and
+app-specific password. Create a Team key with the App Manager role in App
+Store Connect and set:
+
+```yaml
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+          ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}   # the .p8 file's contents
+          EXPO_ASC_KEY_ID: ${{ secrets.EXPO_ASC_KEY_ID }}
+          EXPO_ASC_ISSUER_ID: ${{ secrets.EXPO_ASC_ISSUER_ID }}
+```
+
+The three are checked before anything is built. For the submit step only,
+the key is written to a private temporary directory outside your project and
+your submit profile in `eas.json` is given its path, ID and issuer;
+`eas.json` is put back exactly as it was and the key removed afterwards. If
+an app-specific password is also set, the key is used. An iOS submit needs
+`submit.<profile>.ios.ascAppId` in `eas.json` either way, and that is checked
+before the build too. This needs release tool 1.2.0 or later, which the
+action fetches for you. A run that cannot reach the licensing service uses
+the tool in the runner's cache instead (see below); if that is older than
+1.2.0 the key is not used, and the run uses the app-specific password if one
+is set or stops before building if not. The next run that reaches the
+service replaces the cached tool.
+
 ## Your credentials and our service
 
 Your Expo, Apple and Google credentials stay on your runner. They are passed
