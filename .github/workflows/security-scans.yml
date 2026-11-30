@@ -4,7 +4,8 @@ name: Security scans (zizmor, Trivy)
 # dependency vulnerabilities and IaC misconfiguration (Trivy). Findings go to
 # the job summary and the zizmor-report / trivy-report artifacts and never
 # fail the job; a tool or download error is reported as "scan did not
-# complete" in the summary instead of failing. See
+# complete" in the summary instead of failing, and a workflow zizmor cannot
+# parse is reported as an incomplete scan. See
 # https://github.com/nocrusltd/shared-workflows#workflow-security-scan-zizmor-and-vulnerability--iac-scan-trivy
 
 on:
@@ -19,6 +20,6 @@ permissions:
 
 jobs:
   zizmor:
-    uses: nocrusltd/shared-workflows/.github/workflows/zizmor-reusable.yml@e7d32ef7c2478a0c7d6c35eead71df6224a5e047
+    uses: nocrusltd/shared-workflows/.github/workflows/zizmor-reusable.yml@59eda806e21fffe826bed61723ca56a19b38493b
   trivy:
-    uses: nocrusltd/shared-workflows/.github/workflows/trivy-reusable.yml@e7d32ef7c2478a0c7d6c35eead71df6224a5e047
+    uses: nocrusltd/shared-workflows/.github/workflows/trivy-reusable.yml@59eda806e21fffe826bed61723ca56a19b38493b
